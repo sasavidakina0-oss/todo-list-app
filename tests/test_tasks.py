@@ -38,7 +38,7 @@ def clean_db():
 
 def test_create_task_success():
     response = client.post("/tasks", json={"title": "Купить молоко"})
-    assert response.status_code == 200
+    assert response.status_code == 201
     data = response.json()
     assert data["title"] == "Купить молоко"
     assert data["done"] is False
